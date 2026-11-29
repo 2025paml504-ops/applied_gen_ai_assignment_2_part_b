@@ -39,7 +39,7 @@ The runner sends `temperature: 0`, validates both passes through Pydantic v2, an
 
 Qwen 2.5 7B Instruct is the production candidate because it offers the best balance of low single-case latency, compact local deployment, and strong instruction/JSON-schema adherence in this benchmark family. It is small enough for a shared developer-platform worker while remaining capable of following a constrained enum and rejecting unsupported fields. The gate requires schema validity before a result can enter CI state, so native structured-output behavior matters more than unrestricted prose quality.
 
-The migration policy is staged:
+The migration policy is staged are:
 
 1. **Baseline — Qwen 2.5 7B Instruct.** Establish broad-document coverage and inspect repair behavior while schema/JSON instability is measured.
 2. **Reasoning trial — DeepSeek-R1 7B.** Use for a canary batch and diagnose whether reasoning trace or latency overhead improves audit quality. Do not promote unless Final Success and field-level correctness improve consistently.
