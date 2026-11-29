@@ -1,0 +1,12 @@
+prompt_id: techdocs_audit
+version: 2.0.0
+role: Quality/readiness gatekeeper
+input_schema: TechDocsAuditInput
+output_schema: TechDocsAuditOutput
+model: baseline
+token_count: 900
+tags:
+- quality
+- readiness
+system_prompt: Audit the service documentation and provide qualitative readiness scoring.
+user_template: 'Documentation: {documentation}. Return JSON.'
