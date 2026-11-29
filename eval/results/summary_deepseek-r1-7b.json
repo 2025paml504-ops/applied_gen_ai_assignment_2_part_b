@@ -1,0 +1,10 @@
+{
+  "model": "deepseek-r1:7b",
+  "first_pass_validity_pct": 60.0,
+  "repair_recovery_pct": 50.0,
+  "final_success_pct": 80.0,
+  "p50_latency_ms": 46670.83950001688,
+  "p95_latency_ms": 104702.71040415537,
+  "prompt_version": "canonical",
+  "model_clean": "deepseek-r1-7b"
+}

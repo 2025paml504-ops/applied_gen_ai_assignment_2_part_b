@@ -1,0 +1,21 @@
+prompt_name,repair_attempted,repair_errors,first_pass_valid,repaired_valid,latency_ms
+techdocs_audit,False,[],True,False,32427.385749993846
+techdocs_audit,True,"[""('overall_score',): Field required"", ""('readiness_decision',): Field required""]",False,True,60081.13991600112
+techdocs_audit,False,[],True,False,29171.495291986503
+techdocs_audit,False,[],True,False,47435.37125000148
+techdocs_audit,False,[],True,False,31557.80312497518
+runbook_triage,False,[],True,False,26493.212250003126
+runbook_triage,False,[],True,False,27159.343334002187
+runbook_triage,False,[],True,False,21771.645625005476
+runbook_triage,True,"[""[]: Expecting ',' delimiter: line 6 column 3 (char 281)""]",False,True,45906.30775003228
+runbook_triage,False,[],True,False,27972.236790985335
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,True,54385.93804102857
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('slo_target_percent',): Input should be a valid number"", ""('slo_evidence_text',): Input should be a valid string"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('slo_target_percent',): Input should be a valid number"", ""repair: ('slo_evidence_text',): Input should be a valid string""]",False,False,104255.67287500598
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,56538.276624982245
+architecture_contract,False,[],True,False,25161.95462498581
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,96261.39545798651
+remediation_patch,False,[],True,False,23368.432541989023
+remediation_patch,True,"[""('patched_sections',): Field required"", ""repair: ('patched_sections',): Field required""]",False,False,113196.42345799366
+remediation_patch,False,[],True,False,54535.30604200205
+remediation_patch,True,"[""('remediation_notes', 0): Input should be a valid string"", ""('remediation_notes', 1): Input should be a valid string""]",False,True,90678.82991602528
+remediation_patch,False,[],True,False,74236.29370800336
