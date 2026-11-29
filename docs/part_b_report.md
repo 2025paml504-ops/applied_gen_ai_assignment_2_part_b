@@ -40,7 +40,6 @@ Runtime rendering resolves model-family variants so the same prompt contract can
 
 - **Qwen 2.5**: request JSON object format and preserve strict Pydantic-compatible field names.
 - **DeepSeek-R1**: enable `strip_think_tags: true` before JSON extraction because reasoning traces may precede the answer.
-- **Llama**: strip Markdown fences before JSON parsing and retain strict object-only validation.
 
 In every variant, Ollama generation uses temperature `0.0`. JSON/Markdown normalization is never used to mask a Pydantic validation error; errors are supplied to the conditional repair pass.
 
@@ -171,3 +170,16 @@ P1 normalizes repository metadata and executes `techdocs_audit@2.1.0`. P2 `runbo
 ## Verification Notes
 
 The canonical registry inventory contains four IDs and five manifest versions, including the previous `techdocs_audit@2.0.0` manifest for diff support. The 20-case golden set remains separate and independent from few-shot examples. Ollama and Pydantic telemetry capture first-pass validity, repair attempts, repair errors, repaired validity, and latency.
+
+### 8. Ground-Truth Production & Adjudication Protocol
+
+**Author:** Sonal Gupta (Platform Governance Engineer).
+
+**Ground Truth Origin:** Codified synthetic platform SOPs for Travel-Tech microservices define Tier 0 booking/checkout, Tier 1 payment gateway, Tier 2 search, and Tier 3 reporting expectations.
+
+**Adjudication Procedure:**
+
+- **Phase 1 - Schema Adjudication:** Every candidate golden case must pass Pydantic v2 `model_validate()` and all four custom business-rule validators.
+- **Phase 2 - Domain Adjudication:** Manual human review verifies readiness decisions and extracted SLAs against platform compliance standards. Disagreements between preliminary model drafts and SOP standards were adjudicated by hand before freezing the set.
+
+**Provenance & Isolation:** The set is fully synthetic with zero company or PII data. It is frozen for reproducibility and isolated from prompt few-shot exemplars.

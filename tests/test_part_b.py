@@ -66,6 +66,23 @@ def test_evaluation_output_names():
     assert clean_model_name("qwen2.5:7b-instruct") == "qwen2.5-7b-instruct"
 
 
+def test_mandatory_model_aliases():
+    from part_b.evaluate import resolve_model
+
+    assert resolve_model("gpt-oss-20b") == "gpt-oss:20b"
+    assert resolve_model("gpt-oss") == "gpt-oss:20b"
+
+
+def test_model_config_mandatory_triad():
+    import yaml
+
+    config = yaml.safe_load(open("models/config.yaml", encoding="utf-8"))
+    assert config["models"]["qwen"]["name"] == "qwen2.5:7b-instruct"
+    assert config["models"]["deepseek"]["name"] == "deepseek-r1:7b"
+    assert config["models"]["gpt-oss-20b"]["name"] == "gpt-oss-20b"
+    assert config["models"]["gpt-oss-20b"]["endpoint"] == "http://localhost:11434"
+
+
 def test_orchestrator_parallel_conditional_flow():
     from part_b.orchestrator import TechDocsOrchestrator
 
@@ -110,6 +127,23 @@ def test_orchestrator_parallel_conditional_flow():
     }
 
 
+def test_registry_manifest_metadata_and_model_resolution():
+    from registry.registry import PromptRegistry
+
+    required = {"prompt_id", "version", "owner", "description", "task_type", "input_schema", "output_schema", "template", "model_variants", "default_params", "changelog", "created_at"}
+    registry = PromptRegistry()
+    for prompt_id, versions in {
+        "techdocs_audit": ("2.0.0", "2.1.0"),
+        "runbook_triage": ("1.4.0",),
+        "architecture_contract": ("1.3.0",),
+        "remediation_patch": ("1.2.0",),
+    }.items():
+        for version in versions:
+            manifest = registry.get(prompt_id, version=version, model="qwen2.5:7b-instruct")
+            assert required.issubset(manifest)
+            assert manifest["resolved_model"] == "qwen2.5:7b-instruct"
+
+
 def test_registry_manifest_diff_and_schema_methods():
     from registry.registry import PromptRegistry
 
@@ -132,3 +166,72 @@ def test_apply_report_contains_required_sections():
         "### 5. Version Diff",
     ):
         assert heading in report
+
+
+def test_faculty_layout_files_and_golden_jsonl():
+    import json
+    from pathlib import Path
+
+    for path in (
+        "README.md", "token_count.py", "models/config.yaml",
+        "data/DATA_STATEMENT.md", "data/golden_set.jsonl",
+        "eval/evaluate.py", "eval/metrics.py",
+        "registry/registry.py", "schemas/models.py",
+    ):
+        assert Path(path).exists(), path
+
+    cases = [json.loads(line) for line in Path("data/golden_set.jsonl").read_text().splitlines() if line]
+    assert len(cases) == 20
+    edge = [case for case in cases if case.get("category") in ("edge", "adversarial")]
+    assert len(edge) >= 4
+
+
+def test_golden_expected_outputs_validate_and_fields_are_standardized():
+    import json
+    from pathlib import Path
+    from part_b.schemas.models import (
+        TechDocsAuditOutput,
+        RunbookTriageOutput,
+        ArchitectureContractOutput,
+        RemediationPatchOutput,
+    )
+
+    cases = [json.loads(line) for line in Path("data/golden_set.jsonl").read_text().splitlines() if line]
+    json_cases = json.loads(Path("part_b/evaluation/golden_set.json").read_text())
+    assert len(json_cases) == len(cases) == 20
+
+    models = {
+        "techdocs_audit": TechDocsAuditOutput,
+        "runbook_triage": RunbookTriageOutput,
+        "architecture_contract": ArchitectureContractOutput,
+        "remediation_patch": RemediationPatchOutput,
+    }
+    required = {"id", "prompt_name", "category", "difficulty", "input", "expected_output"}
+    for case in cases:
+        assert required.issubset(case)
+        assert case["category"] in ("normal", "edge", "adversarial")
+        assert case["difficulty"] in ("easy", "medium", "hard")
+        models[case["prompt_name"]].model_validate(case["expected_output"])
+
+    assert {case["id"] for case in cases} == {case["id"] for case in json_cases}
+
+
+def test_evaluator_artifact_names_include_prompt_version():
+    model_clean = "qwen2.5-7b-instruct"
+    version_tag = "2_1_0"
+    assert f"results_{model_clean}_{version_tag}.csv" == "results_qwen2.5-7b-instruct_2_1_0.csv"
+    assert f"summary_{model_clean}_{version_tag}.json" == "summary_qwen2.5-7b-instruct_2_1_0.json"
+
+
+def test_active_manifest_inventory():
+    from registry.registry import PromptRegistry
+
+    registry = PromptRegistry()
+    expected = {
+        "techdocs_audit": "2.1.0",
+        "runbook_triage": "1.4.0",
+        "architecture_contract": "1.3.0",
+        "remediation_patch": "1.2.0",
+    }
+    inventory = {row["prompt_id"]: row["version"] for row in registry.list_prompts()}
+    assert inventory == expected

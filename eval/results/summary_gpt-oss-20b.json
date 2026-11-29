@@ -1,0 +1,10 @@
+{
+  "model": "gpt-oss:20b",
+  "first_pass_validity_pct": 100.0,
+  "repair_recovery_pct": 0.0,
+  "final_success_pct": 100.0,
+  "p50_latency_ms": 50146.82627100001,
+  "p95_latency_ms": 134981.9980330501,
+  "prompt_version": "canonical",
+  "model_clean": "gpt-oss-20b"
+}

@@ -9,5 +9,6 @@ models:
     temperature: 0.0
   gpt-oss-20b:
     name: "gpt-oss-20b"
-    temperature: 0.0
     format: "json"
+    temperature: 0.0
+    endpoint: "http://localhost:11434"
