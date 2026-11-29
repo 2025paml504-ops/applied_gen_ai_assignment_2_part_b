@@ -100,7 +100,7 @@ PATCH VERIFICATION REQUIREMENTS: Before emitting a section, state the source evi
 """
 
 
-def _spec(name: str, version: str, description: str, rubric: str, input_schema: type, output_schema: type, examples: str, token_count: int) -> PromptSpec:
+def _spec(name: str, version: str, description: str, rubric: str, input_schema: type, output_schema: type, examples: str, token_count: int, task_type: str, changelog: list[dict] | None = None) -> PromptSpec:
     system_prompt = (
         f"You are the TechDocs Quality & Governance Gatekeeper for {name}.\n"
         "You audit developer documentation for travel-technology microservices, Backstage plugins and data pipelines.\n"
@@ -116,33 +116,65 @@ def _spec(name: str, version: str, description: str, rubric: str, input_schema: 
         "INPUT SCHEMA:\n{input_schema}\n\nDOCUMENT INPUT:\n{user_input}\n\n"
         + _json_instruction(output_schema)
     )
-    return PromptSpec(name, version, "Sonal Gupta", description, input_schema, output_schema, system_prompt, user_template, token_count)
+    model_variants = {
+        "qwen2.5:7b-instruct": {"response_format": "json_object"},
+        "deepseek-r1:7b": {"strip_think_tags": True},
+        "gpt-oss:20b": {"format": "json"},
+    }
+    return PromptSpec(
+        name, version, "Sonal Gupta", description, input_schema, output_schema,
+        system_prompt, user_template, token_count, task_type,
+        created_at="2026-11-29",
+        changelog=changelog,
+        default_params={"temperature": 0.0, "max_tokens": token_count},
+        model_variants=model_variants,
+    )
 
 
 PROMPT_REGISTRY = VersionedRegistry()
 PROMPT_REGISTRY.register(_spec(
+    "techdocs_audit", "2.0.0", "Baseline qualitative audit of service documentation readiness",
+    "Audit the service documentation and provide qualitative readiness scoring.",
+    TechDocsReadinessAuditInput, TechDocsAuditOutput,
+    "Example output style: qualitative readiness JSON.",
+    token_count=900,
+    task_type="documentation_governance",
+    changelog=[{"version": "2.0.0", "changes": ["Established baseline qualitative readiness scoring."]}],
+))
+PROMPT_REGISTRY.register(_spec(
     "techdocs_audit", "2.1.0", "Audits documentation completeness and production readiness",
     AUDIT_RUBRIC, TechDocsReadinessAuditInput, TechDocsAuditOutput,
     "Example output style: JSON with service_name, service_tier, overall_score, readiness_decision, missing_sections and findings. Use only pass/review/fail and T0/T1/T2/T3.",
-    token_count=1180
+    token_count=1180,
+    task_type="documentation_governance",
+    changelog=[
+        {"version": "2.0.0", "changes": ["Established baseline qualitative readiness scoring."]},
+        {"version": "2.1.0", "changes": ["Added calibrated scoring, schema governance, and escalation rules."]},
+    ],
 ))
 PROMPT_REGISTRY.register(_spec(
     "runbook_triage", "1.4.0", "Extracts operational alerts and executable on-call triage",
     TRIAGE_RUBRIC, RunbookTriageInput, RunbookTriageOutput,
     "Example output style: JSON with alerts, rollback_available, rollback_command and escalation_path.",
-    token_count=1060
+    token_count=1060,
+    task_type="incident_triage",
+    changelog=[{"version": "1.4.0", "changes": ["Added executable rollback and escalation triage extraction."]}],
 ))
 PROMPT_REGISTRY.register(_spec(
     "architecture_contract", "1.3.0", "Maps dependencies, protocols, SLOs and SPOF risks",
     ARCH_RUBRIC, ArchitectureContractInput, ArchitectureContractOutput,
     "Example output style: JSON with dependencies, protocols, slo_target_percent, slo_evidence_text and single_points_of_failure.",
-    token_count=1081
+    token_count=1081,
+    task_type="architecture_extraction",
+    changelog=[{"version": "1.3.0", "changes": ["Added dependency, SLO evidence, and SPOF extraction."]}],
 ))
 PROMPT_REGISTRY.register(_spec(
     "remediation_patch", "1.2.0", "Generates copy-paste documentation patches and PR metadata",
     PATCH_RUBRIC, RemediationPatchInput, RemediationPatchOutput,
     "Example output style: JSON with patched_sections and remediation_notes. Map section names to Markdown replacement text.",
-    token_count=1020
+    token_count=1020,
+    task_type="documentation_remediation",
+    changelog=[{"version": "1.2.0", "changes": ["Added targeted Backstage patching and remediation metadata generation."]}],
 ))
 
 __all__ = ["PROMPT_REGISTRY", "PromptSpec"]

@@ -1,21 +1,21 @@
 prompt_name,repair_attempted,repair_errors,first_pass_valid,repaired_valid,latency_ms
-techdocs_audit,False,[],True,False,19668.47425000742
-techdocs_audit,False,[],True,False,20785.18033301225
-techdocs_audit,False,[],True,False,18700.129957986064
-techdocs_audit,False,[],True,False,12964.236958010588
-techdocs_audit,False,[],True,False,12356.015124998521
-runbook_triage,False,[],True,False,10140.274374978617
-runbook_triage,False,[],True,False,6452.117332984926
-runbook_triage,False,[],True,False,5704.645582998637
-runbook_triage,False,[],True,False,5112.811333005084
-runbook_triage,False,[],True,False,7662.8250000067055
-architecture_contract,False,[],True,False,9604.2271250044
-architecture_contract,False,[],True,False,8750.03787499736
-architecture_contract,False,[],True,False,7677.564582991181
-architecture_contract,True,"[""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,14936.912291974295
-architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,14239.429834007751
-remediation_patch,False,[],True,False,8822.901708976133
-remediation_patch,False,[],True,False,14204.9226249801
-remediation_patch,False,[],True,False,12184.990167006617
-remediation_patch,False,[],True,False,8268.526500003645
-remediation_patch,False,[],True,False,27751.214749994688
+techdocs_audit,False,[],True,False,16667.116124999666
+techdocs_audit,False,[],True,False,22685.075291999965
+techdocs_audit,False,[],True,False,14885.11304199983
+techdocs_audit,False,[],True,False,11596.145417000116
+techdocs_audit,False,[],True,False,13003.316082999845
+runbook_triage,False,[],True,False,7338.25804099979
+runbook_triage,False,[],True,False,8813.782041000195
+runbook_triage,False,[],True,False,6065.94770799984
+runbook_triage,False,[],True,False,5654.888083000515
+runbook_triage,False,[],True,False,7114.0348750004705
+architecture_contract,False,[],True,False,9996.300667000469
+architecture_contract,False,[],True,False,10844.027541999822
+architecture_contract,True,"[""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,True,21400.156291999338
+architecture_contract,True,"[""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,15491.74687499999
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,16536.388958000316
+remediation_patch,False,[],True,False,15853.512917000444
+remediation_patch,False,[],True,False,17271.124584000063
+remediation_patch,False,[],True,False,5470.84199999972
+remediation_patch,False,[],True,False,8183.473750000303
+remediation_patch,False,[],True,False,15747.460374999719

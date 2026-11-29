@@ -22,11 +22,10 @@ python3 -m pip install -r requirements.txt
 ollama serve
 ollama pull qwen2.5:7b-instruct
 ollama pull deepseek-r1:7b
-ollama pull llama3.1:8b
 python3 -m part_b.run_part_b
 ```
 
-To use an alternative Llama-family model already available in Ollama, pass it explicitly:
+To benchmark alternative models already available in Ollama, pass them explicitly:
 
 ```bash
 python3 -m part_b.run_part_b --models qwen2.5:7b-instruct gpt-oss:20b
@@ -42,7 +41,7 @@ Qwen 2.5 7B Instruct is the production candidate because it offers the best bala
 
 The migration policy is staged:
 
-1. **Baseline — Llama 3.1 8B.** Establish broad-document coverage and inspect repair behavior. Keep as a fallback while schema/JSON instability is measured.
+1. **Baseline — Qwen 2.5 7B Instruct.** Establish broad-document coverage and inspect repair behavior while schema/JSON instability is measured.
 2. **Reasoning trial — DeepSeek-R1 7B.** Use for a canary batch and diagnose whether reasoning trace or latency overhead improves audit quality. Do not promote unless Final Success and field-level correctness improve consistently.
 3. **Candidate — Qwen 2.5 7B Instruct.** Promote to shadow mode in pull-request checks. Block only after its repair recovery and golden-set performance meet release thresholds.
 4. **Production rollout.** Route Tier 0/1 repositories first, retain the prior model for rollback, and version prompt/rubric changes independently. Canary 10% of PR audits, then increase traffic while sampling failures for human review.

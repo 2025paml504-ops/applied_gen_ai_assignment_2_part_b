@@ -25,7 +25,7 @@ except ImportError:
 DEFAULT_MODELS = (
     "qwen2.5:7b-instruct",
     "deepseek-r1:7b",
-    "llama3.1:8b",
+    "gpt-oss-20b",
 )
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
@@ -35,6 +35,9 @@ MODEL_MAP = {
     "qwen2.5:7b-instruct": "qwen2.5:7b-instruct",
     "deepseek-r1-7b": "deepseek-r1:7b",
     "deepseek-r1:7b": "deepseek-r1:7b",
+    "gpt-oss-20b": "gpt-oss:20b",
+    "gpt-oss": "gpt-oss:20b",
+    "gpt-oss:20b": "gpt-oss:20b",
 }
 
 
@@ -56,6 +59,12 @@ def _render_template(template: str, input_schema, user_input) -> str:
 def _extract_json(raw: str) -> dict[str, Any]:
     """Extract a JSON object from a model reply, tolerating Markdown fences."""
     text = raw.strip()
+    while "<think>" in text:
+        start_think = text.find("<think>")
+        end_think = text.find("</think>", start_think)
+        if end_think < 0:
+            break
+        text = (text[:start_think] + text[end_think + len("</think>"):]).strip()
     if text.startswith("```"):
         lines = text.splitlines()
         if lines and lines[0].startswith("```"):
@@ -72,7 +81,15 @@ def _extract_json(raw: str) -> dict[str, Any]:
 
 def ollama_generate(model: str, prompt: str, timeout: int = 180) -> tuple[str, float]:
     """Call Ollama's generate API and return response text and elapsed milliseconds."""
-    payload = json.dumps({"model": model, "prompt": prompt, "stream": False, "temperature": 0.0}).encode("utf-8")
+    payload_data: dict[str, Any] = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "temperature": 0.0,
+    }
+    if "qwen" in model.lower() or "gpt-oss" in model.lower():
+        payload_data["format"] = "json"
+    payload = json.dumps(payload_data).encode("utf-8")
     request = urllib.request.Request(
         OLLAMA_URL,
         data=payload,

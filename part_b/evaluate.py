@@ -19,6 +19,9 @@ MODEL_MAP = {
     "qwen2.5:7b-instruct": "qwen2.5:7b-instruct",
     "deepseek-r1-7b": "deepseek-r1:7b",
     "deepseek-r1:7b": "deepseek-r1:7b",
+    "gpt-oss-20b": "gpt-oss:20b",
+    "gpt-oss": "gpt-oss:20b",
+    "gpt-oss:20b": "gpt-oss:20b",
 }
 
 
@@ -102,7 +105,9 @@ def main() -> int:
         output_dir.mkdir(parents=True, exist_ok=True)
         model_clean = clean_model_name(resolved_model)
 
-        csv_path = output_dir / f"results_{model_clean}.csv"
+        version_tag = getattr(args, "prompt_version", "canonical").replace(".", "_")
+        csv_filename = f"results_{model_clean}_{version_tag}.csv"
+        csv_path = output_dir / csv_filename
         rows = telemetry_rows(tracker.results)
         fieldnames = [
             "prompt_name",
@@ -123,7 +128,8 @@ def main() -> int:
         summary_payload = asdict(summary)
         summary_payload["prompt_version"] = args.prompt_version
         summary_payload["model_clean"] = model_clean
-        json_path = output_dir / f"summary_{model_clean}.json"
+        json_filename = f"summary_{model_clean}_{version_tag}.json"
+        json_path = output_dir / json_filename
         with json_path.open("w", encoding="utf-8") as handle:
             json.dump(summary_payload, handle, indent=2)
 

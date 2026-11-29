@@ -13,7 +13,7 @@ from .prompts import PROMPT_REGISTRY
 MODEL_FORMATS = {
     "qwen": {"response_format": "json_object"},
     "deepseek-r1": {"strip_think_tags": True},
-    "llama": {"strip_markdown_fences": True},
+    "gpt-oss": {"format": "json"},
 }
 
 
@@ -29,10 +29,27 @@ class PromptRegistry:
             "remediation_patch": ("1.2.0",),
         }
 
-    def get_prompt(self, prompt_id: str, version: str | None = None) -> Any:
+    def get(self, prompt_id: str, version: str | None = None, model: str | None = None) -> Any:
+        return self.get_prompt(prompt_id, version, model)
+
+    def get_prompt(self, prompt_id: str, version: str | None = None, model: str | None = None) -> Any:
         if version == "canonical" or version is None:
             version = self._versions.get(prompt_id, (None,))[0]
         manifest = self._load_manifest(prompt_id, version)
+        if model:
+            variants = manifest.get("model_variants", {})
+            model_settings = variants.get(model)
+            if model_settings is None:
+                normalized = model.lower()
+                model_settings = next(
+                    (settings for key, settings in variants.items() if key.lower() in normalized),
+                    {},
+                )
+            manifest["resolved_model"] = model
+            manifest["resolved_model_params"] = {
+                **manifest.get("default_params", {}),
+                **model_settings,
+            }
         return manifest
 
     def render(self, prompt_id: str, version: str, model_id: str, **kwargs: Any) -> str:
@@ -53,8 +70,8 @@ class PromptRegistry:
             manifest["model_format"] = MODEL_FORMATS["qwen"]
         elif "deepseek-r1" in model_lower:
             manifest["model_format"] = MODEL_FORMATS["deepseek-r1"]
-        elif "llama" in model_lower:
-            manifest["model_format"] = MODEL_FORMATS["llama"]
+        elif "gpt-oss" in model_lower:
+            manifest["model_format"] = MODEL_FORMATS["gpt-oss"]
         return rendered
 
     def get_schema(self, prompt_id: str, version: str, kind: str) -> dict[str, Any]:
