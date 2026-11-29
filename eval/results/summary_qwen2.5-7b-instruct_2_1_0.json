@@ -1,0 +1,10 @@
+{
+  "model": "qwen2.5:7b-instruct",
+  "first_pass_validity_pct": 80.0,
+  "repair_recovery_pct": 25.0,
+  "final_success_pct": 85.0,
+  "p50_latency_ms": 10937.226249999185,
+  "p95_latency_ms": 20960.96499580117,
+  "prompt_version": "2.1.0",
+  "model_clean": "qwen2.5-7b-instruct"
+}

@@ -89,7 +89,7 @@ def ollama_generate(model: str, prompt: str, timeout: int = 180) -> tuple[str, f
     }
     if "qwen" in model.lower() or "gpt-oss" in model.lower():
         payload_data["format"] = "json"
-    payload = json.dumps(payload_data).encode("utf-8")
+    payload = json.dumps(payload_data, default=str).encode("utf-8")
     request = urllib.request.Request(
         OLLAMA_URL,
         data=payload,
@@ -121,7 +121,15 @@ def validate_response(raw: str, output_schema: Type[BaseModel]) -> tuple[bool, B
         return True, result, []
     except (json.JSONDecodeError, ValueError, ValidationError) as exc:
         if isinstance(exc, ValidationError):
-            return False, None, exc.errors(include_url=False)
+            clean_errors = []
+            for err in exc.errors(include_url=False):
+                clean_err = dict(err)
+                if "ctx" in clean_err and isinstance(clean_err["ctx"], dict):
+                    clean_err["ctx"] = {
+                        key: str(value) for key, value in clean_err["ctx"].items()
+                    }
+                clean_errors.append(clean_err)
+            return False, None, clean_errors
         return False, None, [{"type": "json_invalid", "msg": str(exc), "loc": []}]
 
 
@@ -132,7 +140,7 @@ def build_repair_prompt(spec: PromptSpec, original_prompt: str, raw: str, errors
         + "\n\nSELF-HEALING REPAIR PASS\n"
         + "The previous response failed strict Pydantic validation. Return only a corrected JSON object.\n"
         + "PREVIOUS RESPONSE:\n" + raw + "\n"
-        + "VALIDATION ERRORS:\n" + json.dumps(errors, indent=2, ensure_ascii=False) + "\n"
+        + "VALIDATION ERRORS:\n" + json.dumps(errors, indent=2, ensure_ascii=False, default=str) + "\n"
         + "Correct every error exactly. Do not add explanatory text or Markdown fences."
     )
 

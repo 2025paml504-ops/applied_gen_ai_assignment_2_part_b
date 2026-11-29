@@ -25,6 +25,20 @@ def test_roll_back_requires_command():
         RunbookTriageOutput(rollback_available=True, rollback_command="")
 
 
+def test_repair_and_payload_serialization_use_default_str():
+    import json
+    from part_b.run_part_b import validate_response
+
+    valid, _, errors = validate_response(
+        '{"rollback_available": true, "rollback_command": ""}',
+        RunbookTriageOutput,
+    )
+    assert valid is False
+    assert json.dumps(errors)
+    assert "ctx" in errors[0]
+    assert isinstance(errors[0]["ctx"]["error"], str)
+
+
 def test_tier_escalation_requires_review_or_fail():
     with pytest.raises(ValidationError):
         TechDocsAuditOutput(

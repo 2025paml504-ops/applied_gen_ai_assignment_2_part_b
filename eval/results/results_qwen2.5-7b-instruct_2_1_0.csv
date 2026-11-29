@@ -1,0 +1,21 @@
+prompt_name,repair_attempted,repair_errors,first_pass_valid,repaired_valid,latency_ms
+techdocs_audit,False,[],True,False,11651.435499999934
+techdocs_audit,False,[],True,False,20870.973750001212
+techdocs_audit,False,[],True,False,20363.68066599971
+techdocs_audit,False,[],True,False,5344.990790999873
+techdocs_audit,False,[],True,False,22670.798666000337
+runbook_triage,False,[],True,False,11420.137082999645
+runbook_triage,False,[],True,False,6366.649499999767
+runbook_triage,False,[],True,False,5095.946333998654
+runbook_triage,False,[],True,False,5340.923458999896
+runbook_triage,True,"[""(): Value error, rollback_available is True, but rollback_command is empty or missing.""]",False,True,16688.17191600101
+architecture_contract,True,"[""('slo_target_percent',): Input should be greater than or equal to 90"", ""repair: ('slo_target_percent',): Input should be greater than or equal to 90""]",False,False,17329.943250000724
+architecture_contract,False,[],True,False,7772.780125000281
+architecture_contract,False,[],True,False,7358.6745409993455
+architecture_contract,True,"[""('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 1, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 1): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,13115.335749998849
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,11685.952541998631
+remediation_patch,False,[],True,False,11572.467750000214
+remediation_patch,False,[],True,False,10454.315416998725
+remediation_patch,False,[],True,False,8285.611332999906
+remediation_patch,False,[],True,False,7508.996415999718
+remediation_patch,False,[],True,False,9849.062166000294

@@ -1,0 +1,21 @@
+prompt_name,repair_attempted,repair_errors,first_pass_valid,repaired_valid,latency_ms
+techdocs_audit,False,[],True,False,23448.61800000035
+techdocs_audit,False,[],True,False,22803.85550000028
+techdocs_audit,False,[],True,False,7965.882749998855
+techdocs_audit,False,[],True,False,9679.648249999445
+techdocs_audit,False,[],True,False,20271.878708001168
+runbook_triage,False,[],True,False,10170.502334000048
+runbook_triage,False,[],True,False,6456.581500000539
+runbook_triage,False,[],True,False,5412.633124999047
+runbook_triage,False,[],True,False,5359.650792001048
+runbook_triage,False,[],True,False,5352.201290999801
+architecture_contract,False,[],True,False,9892.328417001409
+architecture_contract,False,[],True,False,8571.913040999789
+architecture_contract,False,[],True,False,8513.398040999164
+architecture_contract,False,[],True,False,5440.480417000799
+architecture_contract,True,"[""('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('dependencies', 0, 'protocol'): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'"", ""repair: ('protocols', 0): Input should be 'REST', 'gRPC', 'Kafka', 'S3', 'DB' or 'Other'""]",False,False,12155.0488339999
+remediation_patch,False,[],True,False,10324.467374999585
+remediation_patch,False,[],True,False,8724.58133300097
+remediation_patch,False,[],True,False,6660.556291999455
+remediation_patch,False,[],True,False,6691.649750000579
+remediation_patch,False,[],True,False,10407.609832998787
