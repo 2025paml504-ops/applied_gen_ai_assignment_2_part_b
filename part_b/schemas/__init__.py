@@ -14,6 +14,7 @@ from .models import (
     RunbookTriageInput,
     RunbookTriageOutput,
     ServiceTier,
+    TechDocsAuditInput,
     TechDocsAuditOutput,
     TechDocsReadinessAuditInput,
 )
@@ -22,5 +23,5 @@ __all__ = [
     "ArchitectureContractInput", "ArchitectureContractOutput", "AlertSpec", "AuditFinding",
     "DependencySpec", "EscalationStep", "MissingSectionType", "Protocol",
     "RemediationPatchInput", "RemediationPatchOutput", "RunbookTriageInput", "RunbookTriageOutput",
-    "ServiceTier", "TechDocsAuditOutput", "TechDocsReadinessAuditInput",
+    "ServiceTier", "TechDocsAuditInput", "TechDocsAuditOutput", "TechDocsReadinessAuditInput",
 ]

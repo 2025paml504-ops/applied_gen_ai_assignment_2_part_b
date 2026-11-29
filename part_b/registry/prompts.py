@@ -124,25 +124,25 @@ PROMPT_REGISTRY.register(_spec(
     "techdocs_audit", "2.1.0", "Audits documentation completeness and production readiness",
     AUDIT_RUBRIC, TechDocsReadinessAuditInput, TechDocsAuditOutput,
     "Example output style: JSON with service_name, service_tier, overall_score, readiness_decision, missing_sections and findings. Use only pass/review/fail and T0/T1/T2/T3.",
-    token_count=1132
+    token_count=1180
 ))
 PROMPT_REGISTRY.register(_spec(
     "runbook_triage", "1.4.0", "Extracts operational alerts and executable on-call triage",
     TRIAGE_RUBRIC, RunbookTriageInput, RunbookTriageOutput,
     "Example output style: JSON with alerts, rollback_available, rollback_command and escalation_path.",
-    token_count=1176
+    token_count=1060
 ))
 PROMPT_REGISTRY.register(_spec(
     "architecture_contract", "1.3.0", "Maps dependencies, protocols, SLOs and SPOF risks",
     ARCH_RUBRIC, ArchitectureContractInput, ArchitectureContractOutput,
     "Example output style: JSON with dependencies, protocols, slo_target_percent, slo_evidence_text and single_points_of_failure.",
-    token_count=1036
+    token_count=1081
 ))
 PROMPT_REGISTRY.register(_spec(
     "remediation_patch", "1.2.0", "Generates copy-paste documentation patches and PR metadata",
     PATCH_RUBRIC, RemediationPatchInput, RemediationPatchOutput,
     "Example output style: JSON with patched_sections and remediation_notes. Map section names to Markdown replacement text.",
-    token_count=972
+    token_count=1020
 ))
 
 __all__ = ["PROMPT_REGISTRY", "PromptSpec"]

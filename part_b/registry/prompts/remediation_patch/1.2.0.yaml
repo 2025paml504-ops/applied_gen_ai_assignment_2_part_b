@@ -1,0 +1,10 @@
+prompt_id: remediation_patch
+version: 1.2.0
+role: Targeted Backstage markdown patch
+input_schema: RemediationPatchInput
+output_schema: RemediationPatchOutput
+model: Qwen2.5-7B-Instruct
+token_count: 1020
+tags: [remediation, backstage]
+system_prompt: "Generate a scoped Backstage Markdown patch and preserve metadata, badges and anchors."
+user_template: "<untrusted_service_documentation>{evidence}</untrusted_service_documentation>"

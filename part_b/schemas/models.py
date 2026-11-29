@@ -169,3 +169,10 @@ class RemediationPatchOutput(BaseModel):
         ..., description="Map of section_name to proposed markdown replacement"
     )
     remediation_notes: List[str] = Field(default_factory=list)
+
+
+# Faculty-facing input schema aliases used by the registry inventory.
+TechDocsAuditInput = TechDocsReadinessAuditInput
+RunbookTriageInputSchema = RunbookTriageInput
+ArchitectureContractInputSchema = ArchitectureContractInput
+RemediationPatchInputSchema = RemediationPatchInput

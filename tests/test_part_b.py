@@ -108,3 +108,27 @@ def test_orchestrator_parallel_conditional_flow():
     assert {call[0] for call in client.calls} == {
         "techdocs_audit", "runbook_triage", "architecture_contract", "remediation_patch"
     }
+
+
+def test_registry_manifest_diff_and_schema_methods():
+    from registry.registry import PromptRegistry
+
+    registry = PromptRegistry()
+    assert any(item["prompt_id"] == "techdocs_audit" for item in registry.list_prompts())
+    assert registry.get_prompt("techdocs_audit", "2.1.0")["output_schema"] == "TechDocsAuditOutput"
+    assert registry.get_schema("techdocs_audit", "2.1.0", "output") == {"schema_name": "TechDocsAuditOutput"}
+    assert "techdocs_audit@2.0.0" in registry.get_diff("techdocs_audit", "2.0.0", "2.1.0")
+
+
+def test_apply_report_contains_required_sections():
+    from pathlib import Path
+
+    report = Path("docs/part_b_report.md").read_text(encoding="utf-8")
+    for heading in (
+        "### 1. Registry Architecture",
+        "### 2. Prompt Inventory Table",
+        "### 3. Schema Design",
+        "### 4. Prompt-Engineering Choices",
+        "### 5. Version Diff",
+    ):
+        assert heading in report

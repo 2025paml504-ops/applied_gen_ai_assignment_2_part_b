@@ -1,0 +1,10 @@
+prompt_id: architecture_contract
+version: 1.3.0
+role: Architecture/SLO extraction
+input_schema: ArchitectureContractInput
+output_schema: ArchitectureContractOutput
+model: Qwen2.5-7B-Instruct
+token_count: 1081
+tags: [architecture, slo]
+system_prompt: "Map dependencies, protocols, SLO evidence and SPOF risks."
+user_template: "<untrusted_service_documentation>{architecture_document}</untrusted_service_documentation>"
